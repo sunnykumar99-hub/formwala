@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Result</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f0f4f8;
+    }
+    .result-card {
+      max-width: 900px;
+      margin: auto;
+      border: 2px solid #444;
+      padding: 15px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .header {
+      text-align: center;
+      background-color: #4caf50;
+      color: white;
+      padding: 10px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .sub-header {
+      text-align: center;
+      font-size: 15px;
+      margin: 10px 0;
+      color: #333;
+    }
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+    .details-table td {
+      padding: 6px;
+      font-size: 14px;
+    }
+    .details-table input,
+    .footer-table input {
+      width: 95%;
+      padding: 6px;
+      border: 1px solid #000;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+    .photo-frame {
+      width: 120px;
+      height: 130px;
+      border: 2px dashed #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      cursor: pointer;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .marks-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .marks-table th,
+    .marks-table td {
+      border: 1px solid #000;
+      padding: 5px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .marks-table th {
+      background-color: #c8e6c9;
+    }
+    .footer-table {
+      width: 100%;
+      margin-top: 20px;
+    }
+    .footer-table td {
+      padding: 5px;
+      font-size: 14px;
+    }
+    .signature-section {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-size: 13px;
+      text-align: center;
+    }
+    .grading, .division {
+      margin-top: 15px;
+      font-size: 13px;
+    }
+    .highlight-box {
+      background: #4caf50;
+      color: white;
+      padding: 3px 8px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    .print-btn {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .print-btn button {
+      padding: 10px 20px;
+      font-size: 15px;
+      background-color: #2196f3;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .add-btn {
+      margin-top: 10px;
+      text-align: center;
+    }
+    .add-btn button {
+      padding: 6px 12px;
+      font-size: 14px;
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="result-card">
+    <div class="header">MAA SHARDE PUBLIC SCHOOL</div>
+    <div class="sub-header">Result of First Terminal Examination 2024-25</div>
+
+    <table class="details-table">
+      <tr>
+        <td>Adm. No.: <input type="text"></td>
+        <td>Roll No.: <input type="text"></td>
+        <td rowspan="3" style="text-align:right;">
+          <div class="photo-frame" onclick="document.getElementById('photoInput').click()">
+            <img src="abcwala.jpg" id="studentPhoto" alt="Photo">
+          </div>
+          <input type="file" accept="image/*" id="photoInput" style="display:none" onchange="previewPhoto(event)">
+        </td>
+      </tr>
+      <tr>
+        <td>Result Status: <input type="text"></td>
+        <td>Student Name: <input type="text"></td>
+      </tr>
+      <tr>
+        <td>Father's Name: <input type="text"></td>
+        <td>Class: <input type="text"></td>
+      </tr>
+      <tr>
+        <td>Section: <input type="text"></td>
+        <td colspan="2"></td>
+      </tr>
+    </table>
+
+    <table class="marks-table" id="marksTable">
+      <thead>
+        <tr>
+          <th>Sr. No</th>
+          <th>Subject</th>
+          <th>Total Marks</th>
+          <th>Obtained</th>
+          <th>Percentage</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody id="marksBody">
+        <tr>
+          <td>1</td>
+          <td><input type="text"></td>
+          <td><input type="number" class="total" oninput="calculateResult()"></td>
+          <td><input type="number" class="obtained" oninput="calculateResult()"></td>
+          <td><input type="text" class="percent" readonly></td>
+          <td><input type="text" class="grade" readonly></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><input type="text"></td>
+          <td><input type="number" class="total" oninput="calculateResult()"></td>
+          <td><input type="number" class="obtained" oninput="calculateResult()"></td>
+          <td><input type="text" class="percent" readonly></td>
+          <td><input type="text" class="grade" readonly></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><input type="text"></td>
+          <td><input type="number" class="total" oninput="calculateResult()"></td>
+          <td><input type="number" class="obtained" oninput="calculateResult()"></td>
+          <td><input type="text" class="percent" readonly></td>
+          <td><input type="text" class="grade" readonly></td>
+        </tr>
+        <tr>
+          <td colspan="2"><b>Total</b></td>
+          <td><input type="text" id="totalTotal" readonly></td>
+          <td><input type="text" id="totalObtained" readonly></td>
+          <td><input type="text" id="totalPercent" readonly></td>
+          <td><input type="text" id="overallGrade" readonly></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="add-btn">
+      <button onclick="addSubject()">+ Add Subject</button>
+    </div>
+
+    <table class="footer-table">
+      <tr>
+        <td>Passed:</td><td><input type="text"></td>
+        <td>Rank in Class:</td><td><input type="text"></td>
+      </tr>
+      <tr>
+        <td>Total Working Days:</td><td><input type="text"></td>
+        <td>Present Days:</td><td><input type="text"></td>
+      </tr>
+      <tr>
+        <td>Present %:</td><td><input type="text"></td>
+        <td>Issue Date:</td><td><input type="text"></td>
+      </tr>
+    </table>
+
+    <div class="signature-section">
+      <div>Director</div>
+      <div>Principal</div>
+      <div>Exam Controller</div>
+      <div>Class Teacher</div>
+    </div>
+
+    <div class="grading">
+      <div class="highlight-box">GRADING SYSTEM</div>
+      <p>
+        90% and above: A+<br>
+        75% and above: A<br>
+        65% and above: B+<br>
+        55% and above: B<br>
+        45% and above: C<br>
+        40% and above: D<br>
+        30% and above: D-<br>
+        Below 30%: NG
+      </p>
+    </div>
+
+    <div class="division">
+      <div class="highlight-box">DIVISION SYSTEM</div>
+      <p>
+        60% and above: 1st Division<br>
+        45% and above: 2nd Division<br>
+        30% and above: 3rd Division<br>
+        Below 30%: Fail
+      </p>
+    </div>
+
+    <div class="print-btn">
+      <button onclick="window.print()">🖨️ Print Result</button>
+    </div>
+  </div>
+
+  <script>
+    function calculateResult() {
+      const totalInputs = document.querySelectorAll('.total');
+      const obtainedInputs = document.querySelectorAll('.obtained');
+      const percentInputs = document.querySelectorAll('.percent');
+      const gradeInputs = document.querySelectorAll('.grade');
+      let totalTotal = 0, totalObtained = 0;
+
+      for (let i = 0; i < totalInputs.length; i++) {
+        let t = parseFloat(totalInputs[i].value) || 0;
+        let o = parseFloat(obtainedInputs[i].value) || 0;
+        let p = t > 0 ? ((o / t) * 100).toFixed(2) : '';
+        totalTotal += t;
+        totalObtained += o;
+        percentInputs[i].value = p;
+        gradeInputs[i].value = getGrade(p);
+      }
+
+      let overall = totalTotal > 0 ? ((totalObtained / totalTotal) * 100).toFixed(2) : '';
+      document.getElementById('totalTotal').value = totalTotal;
+      document.getElementById('totalObtained').value = totalObtained;
+      document.getElementById('totalPercent').value = overall;
+      document.getElementById('overallGrade').value = getGrade(overall);
+    }
+
+    function getGrade(p) {
+      p = parseFloat(p);
+      if (isNaN(p)) return '';
+      if (p >= 90) return 'A+';
+      if (p >= 75) return 'A';
+      if (p >= 65) return 'B+';
+      if (p >= 55) return 'B';
+      if (p >= 45) return 'C';
+      if (p >= 40) return 'D';
+      if (p >= 30) return 'D-';
+      return 'NG';
+    }
+
+    function previewPhoto(event) {
+      const photo = document.getElementById('studentPhoto');
+      photo.src = URL.createObjectURL(event.target.files[0]);
+    }
+
+    function addSubject() {
+      const table = document.getElementById('marksBody');
+      const rowCount = table.rows.length;
+      const row = table.insertRow(rowCount - 1);
+      row.innerHTML = `
+        <td>${rowCount}</td>
+        <td><input type="text"></td>
+        <td><input type="number" class="total" oninput="calculateResult()"></td>
+        <td><input type="number" class="obtained" oninput="calculateResult()"></td>
+        <td><input type="text" class="percent" readonly></td>
+        <td><input type="text" class="grade" readonly></td>
+      `;
+    }
+  </script>
+</body>
+</html>
